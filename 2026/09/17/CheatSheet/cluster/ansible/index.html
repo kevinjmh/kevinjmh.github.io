@@ -11,15 +11,15 @@
     
 
     
-    <meta name="description" content="hadoop12345678910111213cd &#x2F;data&#x2F;softhdfs dfs -get &#x2F;spark&#x2F;pkg&#x2F;hadoop-3.2.4.tar.gz &amp;&amp; tar -xf hadoop-3.2.4.tar.gz &amp;&amp; rm hadoop-3.2.4.tar.gz &amp;&amp; cd hadoop-3.2.4&#x2F;etchdfs dfs -get &#x2F;s">
+    <meta name="description" content="离线安装123456789101112131415mkdir -p &#x2F;tmp&#x2F;ansible-offlinecd &#x2F;tmp&#x2F;ansible-offlinepip3 download ansible-core -d .&#x2F;pkgs \  --python-version 38 \  --only-binary&#x3D;:all:tar zcf ansible-offline.tar.gz pkgscd &#x2F;tm">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Manhua">
-<meta property="og:url" content="http://kevinjmh.github.io/2026/08/24/CheatSheet/cluster/hadoop/%E5%A4%9A%E9%9B%86%E7%BE%A4%E5%AE%A2%E6%88%B7%E7%AB%AF%E9%83%A8%E7%BD%B2/index.html">
+<meta property="og:url" content="http://kevinjmh.github.io/2026/09/17/CheatSheet/cluster/ansible/index.html">
 <meta property="og:site_name" content="Manhua">
-<meta property="og:description" content="hadoop12345678910111213cd &#x2F;data&#x2F;softhdfs dfs -get &#x2F;spark&#x2F;pkg&#x2F;hadoop-3.2.4.tar.gz &amp;&amp; tar -xf hadoop-3.2.4.tar.gz &amp;&amp; rm hadoop-3.2.4.tar.gz &amp;&amp; cd hadoop-3.2.4&#x2F;etchdfs dfs -get &#x2F;s">
+<meta property="og:description" content="离线安装123456789101112131415mkdir -p &#x2F;tmp&#x2F;ansible-offlinecd &#x2F;tmp&#x2F;ansible-offlinepip3 download ansible-core -d .&#x2F;pkgs \  --python-version 38 \  --only-binary&#x3D;:all:tar zcf ansible-offline.tar.gz pkgscd &#x2F;tm">
 <meta property="og:locale" content="en_US">
-<meta property="article:published_time" content="2026-08-24T06:41:26.960Z">
-<meta property="article:modified_time" content="2026-08-24T06:41:26.960Z">
+<meta property="article:published_time" content="2026-09-17T03:33:11.057Z">
+<meta property="article:modified_time" content="2026-09-17T03:33:11.058Z">
 <meta property="article:author" content="Manhua">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:creator" content="@jiangmanhua">
@@ -84,14 +84,14 @@
 		<header class="article-info clearfix">
   <h1 itemprop="name">
     
-      <a href="/2026/08/24/CheatSheet/cluster/hadoop/多集群客户端部署/" title="" itemprop="url"></a>
+      <a href="/2026/09/17/CheatSheet/cluster/ansible/" title="" itemprop="url"></a>
   </h1>
   <p class="article-author">By
        
 		<a href="/about" title="Manhua" target="_blank" itemprop="author">Manhua</a>
 		
   <p class="article-time">
-    <time datetime="2026-08-24T06:41:26.960Z" itemprop="datePublished"> Published 2026-08-24</time>
+    <time datetime="2026-09-17T03:33:11.057Z" itemprop="datePublished"> Published 2026-09-17</time>
     
   </p>
 </header>
@@ -100,23 +100,15 @@
 		<div id="toc" class="toc-article">
 			<strong class="toc-title">Contents</strong>
 		
-			<ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#hadoop"><span class="toc-number">1.</span> <span class="toc-text">hadoop</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#spark"><span class="toc-number">2.</span> <span class="toc-text">spark</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BF%AB%E6%8D%B7%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F"><span class="toc-number">3.</span> <span class="toc-text">快捷环境变量</span></a></li></ol>
+			<ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%A6%BB%E7%BA%BF%E5%AE%89%E8%A3%85"><span class="toc-number">1.</span> <span class="toc-text">离线安装</span></a></li></ol>
 		
 		</div>
 		
-		<h2 id="hadoop"><a href="#hadoop" class="headerlink" title="hadoop"></a>hadoop</h2><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> /data/soft</span><br><span class="line">hdfs dfs -get /spark/pkg/hadoop-3.2.4.tar.gz &amp;&amp; tar -xf hadoop-3.2.4.tar.gz &amp;&amp; <span class="built_in">rm</span> hadoop-3.2.4.tar.gz &amp;&amp; <span class="built_in">cd</span> hadoop-3.2.4/etc</span><br><span class="line"></span><br><span class="line">hdfs dfs -get /spark/pkg/bdoc/ydy_hadoop_conf  /spark/pkg/bdoc/tc_hadoop_conf .</span><br><span class="line"></span><br><span class="line"><span class="built_in">mkdir</span> ~/.env</span><br><span class="line"><span class="built_in">cd</span> ~/.env</span><br><span class="line">hdfs dfs -get /spark/pkg/bdoc/ydy_bi_user48.keytab /spark/pkg/bdoc/tc_ycpfxs_user03.keytab .</span><br><span class="line">hdfs dfs -get /spark/pkg/bdoc/bdoc_ydy /spark/pkg/bdoc/bdoc_tc .</span><br><span class="line"></span><br><span class="line">hdfs dfs -<span class="built_in">cat</span> /spark/pkg/bdoc/krb5.conf</span><br><span class="line">/etc/hosts</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+		<h1 id="离线安装"><a href="#离线安装" class="headerlink" title="离线安装"></a>离线安装</h1><figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p /tmp/ansible-offline</span><br><span class="line"><span class="built_in">cd</span> /tmp/ansible-offline</span><br><span class="line"></span><br><span class="line">pip3 download ansible-core -d ./pkgs \</span><br><span class="line">  --python-version 38 \</span><br><span class="line">  --only-binary=:all:</span><br><span class="line">tar zcf ansible-offline.tar.gz pkgs</span><br><span class="line"></span><br><span class="line"><span class="built_in">cd</span> /tmp</span><br><span class="line">tar zxf ansible-offline.tar.gz</span><br><span class="line"><span class="built_in">cd</span> pkgs</span><br><span class="line">python3 -m pip install --user --no-index --find-links=. ansible-core</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">ansible --version</span><br></pre></td></tr></table></figure>
 
-<h2 id="spark"><a href="#spark" class="headerlink" title="spark"></a>spark</h2><p>[[Thrift server#部署spark(3.5.6)]]</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">export SPARK_CONF_DIR=</span><br><span class="line">或</span><br><span class="line">--config xxx</span><br><span class="line"></span><br><span class="line">需要 spark-defaults.conf   hive-site.xml</span><br></pre></td></tr></table></figure>
-
-<p>conf_ydy</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">spark.master=yarn</span><br><span class="line">spark.driver.host 10.27.48.6</span><br><span class="line">spark.yarn.archive hdfs://ns1/user/ydy_bi_user48/spark/spark-jar356-20260630.zip</span><br><span class="line">spark.yarn.queue root.bdoc.ydy_bi_yarn27</span><br><span class="line">spark.kerberos.keytab /home/hadoop/.env/ydy_bi_user48.keytab</span><br><span class="line">spark.kerberos.principal ydy_bi_user48@GZHLWYJQ</span><br><span class="line">spark.serializer=org.apache.spark.serializer.KryoSerializer</span><br><span class="line">spark.sql.sources.default=orc</span><br><span class="line"></span><br><span class="line">spark.eventLog.enabled                 true</span><br><span class="line">spark.eventLog.dir                     hdfs:///user/ydy_bi_user48/spark/spark-history</span><br><span class="line">spark.eventLog.compress                true</span><br><span class="line">spark.history.fs.logDirectory          hdfs:///user/ydy_bi_user48/spark/spark-history</span><br><span class="line"></span><br><span class="line">spark.driver.extraJavaOptions=-Dsun.security.krb5.debug=false</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<p>conf_tc</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">spark.master=yarn</span><br><span class="line">spark.driver.host 10.27.48.6</span><br><span class="line">spark.yarn.archive hdfs://gdhlwtc/user/tc_ycpfxs_user03/spark/spark-jar356-20260630.zip</span><br><span class="line">spark.yarn.queue root.bdoc.tc_ycpfxs_yarn03</span><br><span class="line">spark.kerberos.keytab /home/hadoop/.env/tc_ycpfxs_user03.keytab</span><br><span class="line">spark.kerberos.principal tc_ycpfxs_user03@GZHLWYJQ</span><br><span class="line">spark.serializer=org.apache.spark.serializer.KryoSerializer</span><br><span class="line">spark.sql.sources.default=orc</span><br><span class="line"></span><br><span class="line">spark.eventLog.enabled                 true</span><br><span class="line">spark.eventLog.dir                     hdfs:///user/tc_ycpfxs_user03/spark/spark-history</span><br><span class="line">spark.eventLog.compress                true</span><br><span class="line">spark.history.fs.logDirectory          hdfs:///user/tc_ycpfxs_user03/spark/spark-history</span><br><span class="line"></span><br><span class="line">spark.driver.extraJavaOptions=-Dsun.security.krb5.debug=false</span><br></pre></td></tr></table></figure>
-
-<p>hdfs dfs -ls &#x2F;spark&#x2F;pkg&#x2F;bdoc&#x2F;thrift</p>
-<h2 id="快捷环境变量"><a href="#快捷环境变量" class="headerlink" title="快捷环境变量"></a>快捷环境变量</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line">. ~/.env/bdoc_ydy</span><br><span class="line">. ~/.env/bdoc_tc</span><br><span class="line">source /etc/profile</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">vi bdoc_ydy</span><br><span class="line">export PATH=/sbin:/bin:/usr/sbin:/usr/bin</span><br><span class="line">export JAVA_HOME=/data/soft/jdk</span><br><span class="line">export PATH=$JAVA_HOME/bin:$JAVA_HOME/jre/bin:$PATH</span><br><span class="line">export HADOOP_HOME=/data/soft/hadoop-3.2.4</span><br><span class="line">export HADOOP_CONF_DIR=$HADOOP_HOME/etc/ydy_hadoop_conf</span><br><span class="line">unset HADOOP_CLASSPATH</span><br><span class="line">export HADOOP_CLASSPATH=`$HADOOP_HOME/bin/hadoop classpath`</span><br><span class="line">export PATH=$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH</span><br><span class="line"></span><br><span class="line">export SPARK_HOME=/data/soft/spark</span><br><span class="line">export SPARK_CONF_DIR=$SPARK_HOME/conf_ydy</span><br><span class="line">export PATH=$SPARK_HOME/bin:$PATH</span><br><span class="line"></span><br><span class="line">export KRB5CCNAME=/tmp/krb5cc_ydy</span><br><span class="line">kinit -kt /home/hadoop/.env/ydy_bi_user48.keytab  ydy_bi_user48@GZHLWYJQ</span><br><span class="line"></span><br><span class="line">vi bdoc_tc</span><br><span class="line">export PATH=/sbin:/bin:/usr/sbin:/usr/bin</span><br><span class="line">export JAVA_HOME=/data/soft/jdk</span><br><span class="line">export PATH=$JAVA_HOME/bin:$JAVA_HOME/jre/bin:$PATH</span><br><span class="line">export HADOOP_HOME=/data/soft/hadoop-3.2.4</span><br><span class="line">export HADOOP_CONF_DIR=$HADOOP_HOME/etc/tc_hadoop_conf</span><br><span class="line">unset HADOOP_CLASSPATH</span><br><span class="line">export HADOOP_CLASSPATH=`$HADOOP_HOME/bin/hadoop classpath`</span><br><span class="line">export PATH=$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH</span><br><span class="line">export KRB5CCNAME=/tmp/krb5cc_tc</span><br><span class="line">kinit -kt /home/hadoop/.env/tc_ycpfxs_user03.keytab  tc_ycpfxs_user03@GZHLWYJQ</span><br><span class="line"></span><br><span class="line"></span><br></pre></td></tr></table></figure>  
+<p>ansible.cfg（当前目录优先）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">[defaults]</span><br><span class="line">host_key_checking = False</span><br><span class="line">remote_user = hadoop</span><br></pre></td></tr></table></figure>
+  
 	</div>
 		<footer class="article-footer clearfix">
 <div class="article-catetags">
@@ -128,7 +120,7 @@
 
 	<div class="article-share" id="share">
 	
-	  <div data-url="http://kevinjmh.github.io/2026/08/24/CheatSheet/cluster/hadoop/%E5%A4%9A%E9%9B%86%E7%BE%A4%E5%AE%A2%E6%88%B7%E7%AB%AF%E9%83%A8%E7%BD%B2/" data-title="Manhua" data-tsina="" class="share clearfix">
+	  <div data-url="http://kevinjmh.github.io/2026/09/17/CheatSheet/cluster/ansible/" data-title="Manhua" data-tsina="" class="share clearfix">
 	  </div>
 	
 	</div>
@@ -141,11 +133,19 @@
 	
 <nav class="article-nav clearfix">
  
+ <div class="prev" >
+ <a href="/2026/09/17/CheatSheet/cluster/hadoop/多集群客户端部署/" title="">
+  <strong>上一篇：</strong><br/>
+  <span>
+  (no title)</span>
+</a>
+</div>
+
 
 <div class="next">
-<a href="/2026/08/24/CheatSheet/cluster/ansible/"  title="">
+<a href="/2026/05/28/CheatSheet/log/审计日志/"  title="审计日志">
  <strong>下一篇：</strong><br/> 
- <span>(no title)
+ <span>审计日志
 </span>
 </a>
 </div>
@@ -302,11 +302,11 @@
 			
 		
 			
-				<li><a href="/tags/software/" title="software">software<sup>1</sup></a></li>
+				<li><a href="/tags/recommendation/" title="recommendation">recommendation<sup>1</sup></a></li>
 			
 		
 			
-				<li><a href="/tags/recommendation/" title="recommendation">recommendation<sup>1</sup></a></li>
+				<li><a href="/tags/software/" title="software">software<sup>1</sup></a></li>
 			
 		
 			
